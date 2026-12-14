@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.vscode/
+dist*/
+client_secret*.json
+Key*.txt
+*.key

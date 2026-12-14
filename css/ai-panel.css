@@ -1,0 +1,374 @@
+/* Right-side "Ask AI Coach" panel: question submitted to Groq's API, answer
+   rendered in-app. Docks below the header as its own column and reserves
+   space by pushing .main-layout over (see the "push" rule near the bottom)
+   rather than overlaying the header or question card. On narrow viewports
+   there's no room to reserve, so it falls back to a full-width overlay
+   below the header, matching the site's existing 68px/62px header-height
+   breakpoints (see .side-nav in style.css/responsive.css). Standard
+   position/transform/margin/CSS-variable properties only — no vendor
+   prefixes or browser-specific behavior. */
+
+:root {
+  --ai-panel-width: 420px;
+  --ai-panel-header-height: 68px;
+}
+
+.ai-panel-backdrop {
+  position: fixed;
+  top: var(--ai-panel-header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ai-panel {
+  position: fixed;
+  top: var(--ai-panel-header-height);
+  right: 0;
+  bottom: 0;
+  z-index: 91;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--ai-panel-width), 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -12px 0 40px rgba(15, 23, 42, 0.18);
+  transform: translateX(100%);
+  transition: transform 260ms ease;
+}
+
+.ai-panel:not(.hidden) {
+  transform: translateX(0);
+}
+
+/* Reserve room instead of covering content: push .main-layout left by the
+   panel's width whenever it's open. Only on viewports wide enough to have
+   room to spare — see the narrow-viewport fallback at the bottom. */
+@media (min-width: 641px) {
+  .main-layout {
+    transition: margin-right 260ms ease;
+  }
+
+  body.ai-panel-open .main-layout {
+    margin-right: var(--ai-panel-width);
+  }
+}
+
+@media (max-width: 620px) {
+  .ai-panel-backdrop,
+  .ai-panel {
+    top: 62px;
+  }
+}
+
+.ai-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #7c3aed, #0972d3);
+  flex-shrink: 0;
+}
+
+.ai-panel-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.ai-panel-close {
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+}
+
+.ai-panel-body {
+  flex: 1;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+.ai-panel-key-setup p {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.ai-panel-key-setup input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.ai-panel-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.ai-panel-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: ai-panel-spin 800ms linear infinite;
+}
+
+@keyframes ai-panel-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ai-panel-error {
+  padding: 10px 12px;
+  color: var(--aws-red);
+  font-size: 0.85rem;
+  background: var(--surface-raised);
+  border-left: 3px solid var(--aws-red);
+  border-radius: 6px;
+}
+
+.ai-panel-answer {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.ai-panel-answer > *:first-child {
+  margin-top: 0;
+}
+
+.ai-panel-answer p {
+  margin: 0 0 12px;
+}
+
+.ai-panel-answer h4 {
+  margin: 18px 0 8px;
+  color: var(--aws-blue);
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ai-panel-answer ul,
+.ai-panel-answer ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.ai-panel-answer li {
+  margin-bottom: 6px;
+}
+
+.ai-panel-answer strong {
+  color: var(--text);
+}
+
+.ai-panel-answer code {
+  padding: 1px 5px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--surface-raised);
+  border-radius: 4px;
+}
+
+.ai-panel-answer pre {
+  padding: 12px;
+  margin: 0 0 14px;
+  overflow-x: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.ai-panel-answer pre code {
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+.ai-panel-answer table {
+  width: 100%;
+  margin: 0 0 14px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ai-panel-answer th,
+.ai-panel-answer td {
+  padding: 6px 8px;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+.ai-panel-answer th {
+  background: var(--surface-raised);
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .ai-panel {
+    width: 100vw;
+  }
+
+  /* No room to reserve space beside content on a narrow screen, so the
+     panel falls back to covering it below the header; the dim backdrop
+     communicates that here (it's invisible and non-interactive above
+     this breakpoint, see .ai-panel-backdrop above). */
+  .ai-panel-backdrop:not(.hidden) {
+    background: rgba(15, 23, 42, 0.35);
+  }
+}
+
+/* --- Panel header tools: detach, print, Save to Drive -------------------- */
+/* Shown only once an answer exists; there is nothing to export before that. */
+
+.ai-panel-tools {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  margin-right: 0.25rem;
+}
+
+.ai-panel-tools.hidden { display: none; }
+
+.ai-panel-tool {
+  font-size: 0.95rem;
+  line-height: 1;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.ai-panel-tool:hover:not(:disabled) { opacity: 1; }
+.ai-panel-tool:disabled { opacity: 0.35; cursor: default; }
+
+.ai-panel-export-status {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  background: rgba(127, 140, 160, 0.1);
+  border: 1px solid rgba(127, 140, 160, 0.25);
+}
+
+.ai-panel-export-ok {
+  background: rgba(46, 158, 107, 0.12);
+  border-color: rgba(46, 158, 107, 0.4);
+}
+
+.ai-panel-export-error {
+  background: rgba(209, 84, 79, 0.12);
+  border-color: rgba(209, 84, 79, 0.4);
+}
+
+/* --- Printing from inside the app ---------------------------------------- */
+/* The print button doubles as "Save as PDF" through the browser's print
+   dialog, so the page must reduce to just the answer. Without this the whole
+   app shell - sidebar, nav, the question behind the panel - prints too. */
+
+@media print {
+  body.ai-panel-open > *:not(.ai-panel) { display: none !important; }
+
+  body.ai-panel-open .ai-panel {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  body.ai-panel-open .ai-panel-header,
+  body.ai-panel-open .ai-panel-tools,
+  body.ai-panel-open .ai-panel-close,
+  body.ai-panel-open .ai-panel-export-status,
+  body.ai-panel-open .ai-panel-key-setup,
+  body.ai-panel-open .ai-panel-loading { display: none !important; }
+
+  body.ai-panel-open .ai-panel-body,
+  body.ai-panel-open .ai-panel-answer {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .ai-panel-answer table,
+  .ai-panel-answer pre { page-break-inside: avoid; }
+
+  .ai-panel-answer h1,
+  .ai-panel-answer h2,
+  .ai-panel-answer h3,
+  .ai-panel-answer h4 { page-break-after: avoid; }
+}
+
+/* --- "View more" fold ---------------------------------------------------- */
+/* The panel shows the tip and its pattern; the analysis sections below are a
+   click away so the tip itself stays at the top of a narrow panel. */
+
+.ai-panel-more.hidden { display: none; }
+
+.ai-panel-more {
+  margin-top: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(127, 140, 160, 0.25);
+}
+
+.ai-panel-more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(127, 140, 160, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ai-panel-more-toggle:hover {
+  background: rgba(9, 114, 211, 0.1);
+  border-color: rgba(9, 114, 211, 0.5);
+}
+
+.ai-panel-more-toggle:focus-visible {
+  outline: 2px solid rgba(9, 114, 211, 0.7);
+  outline-offset: 2px;
+}
+
+.ai-panel-more-toggle::after {
+  content: "▾";
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.ai-panel-more-toggle[aria-expanded="true"]::after { content: "▴"; }
+
+/* Printing is a document, not a glance: show the folded sections and drop the
+   control that would otherwise print as a dead button. */
+@media print {
+  .ai-panel-more,
+  .ai-panel-more.hidden { display: block !important; }
+
+  .ai-panel-more-toggle { display: none !important; }
+}

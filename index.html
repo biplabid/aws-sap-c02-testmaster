@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AWS SAP-C02 TestMaster practice exam interface.">
+  <title>AWS SAP-C02 TestMaster</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/auth-gate.css">
+  <link rel="stylesheet" href="css/ai-panel.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+    <div class="auth-gate-backdrop" aria-hidden="true">
+      <div class="auth-gate-grid"></div>
+      <div class="auth-gate-orbit"></div>
+      <div class="auth-gate-orbit orbit-2"></div>
+      <div class="auth-gate-glow"></div>
+      <span class="auth-gate-spark s1"></span>
+      <span class="auth-gate-spark s2"></span>
+      <span class="auth-gate-spark s3"></span>
+      <span class="auth-gate-spark s4"></span>
+      <span class="auth-gate-spark s5"></span>
+    </div>
+    <div class="auth-gate-panel">
+      <div class="auth-gate-mark" aria-hidden="true">AWS</div>
+      <span class="auth-gate-eyebrow">AWS Certification Prep</span>
+      <h1 class="auth-gate-title" id="authGateTitle">SAP-C02 TestMaster</h1>
+      <p class="auth-gate-tagline">Random tests, timed quizzes, full mock exams, and performance analytics for the AWS Certified Solutions Architect – Professional exam. Sign in with Google to get started.</p>
+      <button class="auth-gate-signin" type="button" id="gateSignInButton">
+        <svg class="auth-gate-google-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.5 5.5 29.5 3.5 24 3.5 12.7 3.5 3.5 12.7 3.5 24S12.7 44.5 24 44.5 44.5 35.3 44.5 24c0-1.2-.1-2.4-.3-3.5z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13.5 24 13.5c3.1 0 5.8 1.1 8 3l6-6C34.5 6.9 29.5 4.5 24 4.5c-7.6 0-14.1 4.3-17.7 10.6z"/>
+          <path fill="#4CAF50" d="M24 44.5c5.4 0 10.3-1.9 14-5.4l-6.5-5.4c-2 1.5-4.7 2.4-7.5 2.4-5.3 0-9.7-3.1-11.3-8l-6.5 5c3.5 6.3 10 10.4 17.8 10.4z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.5 5.4C41.4 35.7 44.5 30.4 44.5 24c0-1.2-.1-2.4-.3-3.5z"/>
+        </svg>
+        <span>Sign in with Google</span>
+      </button>
+      <p class="auth-gate-status" id="gateStatus" role="status" aria-live="polite"></p>
+      <p class="auth-gate-footnote">Access is limited to approved Google accounts.</p>
+    </div>
+  </div>
+
+  <div class="app-shell hidden" data-theme="light">
+    <header class="topbar">
+      <a class="brand" href="#home" data-nav="home" aria-label="AWS SAP-C02 TestMaster home">
+        <span class="brand-mark" aria-hidden="true">AWS</span>
+        <span>
+          <strong>SAP-C02 TestMaster</strong>
+          <small>Solutions Architect Professional</small>
+        </span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#home" data-nav="home" class="active">Home</a>
+        <a href="#random" data-nav="random">Random Test</a>
+        <a href="#timed" data-nav="timed">Timed Quiz</a>
+        <a href="#mock" data-nav="mock">Mock Exam</a>
+        <a href="#stats" data-nav="stats">Statistics</a>
+        <a href="#upload" data-nav="upload">Upload</a>
+        <a href="#guide" data-nav="guide">User Guide</a>
+        <a href="#architecture" data-nav="architecture">Architecture</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="account-control" id="accountControl">
+          <button class="secondary-button account-signin-button" type="button" id="signInButton" title="Sign in with Google" aria-label="Sign in with Google">
+            Sign in
+          </button>
+          <button class="account-avatar-button hidden" type="button" id="accountAvatarButton" aria-haspopup="true" aria-expanded="false">
+            <img class="account-avatar" id="accountAvatarImg" src="" alt="">
+            <span class="account-name" id="accountNameLabel"></span>
+          </button>
+          <div class="account-popover hidden" id="accountPopover" role="menu">
+            <div class="account-popover-header">
+              <img class="account-avatar" id="accountPopoverAvatar" src="" alt="">
+              <div>
+                <strong id="accountPopoverName"></strong>
+                <small id="accountPopoverEmail"></small>
+              </div>
+            </div>
+            <button class="secondary-action" type="button" id="accountSignOutButton">Sign Out</button>
+          </div>
+        </div>
+        <button class="icon-button" type="button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span aria-hidden="true">◐</span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <aside class="side-nav" aria-label="Section navigation">
+        <div class="side-title">Practice Modes</div>
+        <a href="#random" data-nav="random">
+          <span class="nav-icon" aria-hidden="true">R</span>
+          Random Test
+        </a>
+        <a href="#timed" data-nav="timed">
+          <span class="nav-icon" aria-hidden="true">T</span>
+          Timed Quiz
+        </a>
+        <a href="#mock" data-nav="mock">
+          <span class="nav-icon" aria-hidden="true">M</span>
+          SAP-C02 Mock Exam
+        </a>
+        <a href="#stats" data-nav="stats">
+          <span class="nav-icon" aria-hidden="true">S</span>
+          Statistics
+        </a>
+        <a href="#upload" data-nav="upload">
+          <span class="nav-icon" aria-hidden="true">U</span>
+          Upload Questions
+        </a>
+
+        <div class="side-title">Resources</div>
+        <a href="#guide" data-nav="guide">
+          <span class="nav-icon" aria-hidden="true">?</span>
+          User Guide
+        </a>
+        <a href="#architecture" data-nav="architecture">
+          <span class="nav-icon" aria-hidden="true">A</span>
+          Architecture
+        </a>
+
+        <a href="#" class="sidebar-ai-key-link" id="aiCoachKeyLink">Change AI coach key</a>
+
+        <div class="sidebar-footer">
+          <p>Created by</p>
+          <p><a href="https://www.linkedin.com/in/biplabd" target="_blank" rel="noopener noreferrer">Biplab Das</a> | 2026</p>
+        </div>
+      </aside>
+
+      <section class="content">
+        <section class="view active" id="view-home" data-view="home" aria-labelledby="homeTitle">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow">AWS Certification Prep</span>
+              <h1 id="homeTitle">AWS SAP-C02 TestMaster</h1>
+              <p>Navigate practice modes, launch exam shells, and prepare the foundation for a professional-grade AWS Solutions Architect Professional study tool.</p>
+              <div class="hero-actions">
+                <a class="primary-button" href="#random" data-nav="random">Start Random Test</a>
+                <a class="secondary-button" href="#mock" data-nav="mock">View Mock Exam</a>
+              </div>
+            </div>
+            <div class="hero-panel" aria-label="Exam readiness overview">
+              <div class="panel-topline">
+                <span>Readiness Workspace</span>
+                <strong>Framework Ready</strong>
+              </div>
+              <div class="metric-grid">
+                <dl>
+                  <dt>Modes</dt>
+                  <dd>4</dd>
+                </dl>
+                <dl>
+                  <dt>Modules</dt>
+                  <dd>11</dd>
+                </dl>
+                <dl>
+                  <dt>Status</dt>
+                  <dd>UI</dd>
+                </dl>
+              </div>
+              <div class="aws-bars" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Launchpad</span>
+              <h2>Choose a practice path</h2>
+            </div>
+          </div>
+
+          <div class="mode-grid" id="modeGrid">
+            <a href="#random" class="mode-card" data-nav="random">
+              <div class="card-icon random" aria-hidden="true">R</div>
+              <h3>Random Test</h3>
+              <p>Open a flexible test session shell for mixed-domain practice.</p>
+              <span>Configure session</span>
+            </a>
+            <a href="#timed" class="mode-card" data-nav="timed">
+              <div class="card-icon timed" aria-hidden="true">T</div>
+              <h3>Timed Quiz</h3>
+              <p>Enter a focused quiz workspace with time controls prepared.</p>
+              <span>Set quiz timer</span>
+            </a>
+            <a href="#mock" class="mode-card" data-nav="mock">
+              <div class="card-icon mock" aria-hidden="true">M</div>
+              <h3>SAP-C02 Mock Exam</h3>
+              <p>Preview a full certification-style exam environment.</p>
+              <span>Review exam shell</span>
+            </a>
+            <a href="#stats" class="mode-card" data-nav="stats">
+              <div class="card-icon stats" aria-hidden="true">S</div>
+              <h3>Statistics</h3>
+              <p>View the analytics dashboard layout for future performance data.</p>
+              <span>Open dashboard</span>
+            </a>
+            <a href="#upload" class="mode-card" data-nav="upload">
+              <div class="card-icon upload" aria-hidden="true">U</div>
+              <h3>Upload Questions</h3>
+              <p>Add new questions to your question bank by uploading a document.</p>
+              <span>Open uploader</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="view" id="view-random" data-view="random" aria-labelledby="randomTitle">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Practice Mode</span>
+              <h1 id="randomTitle">Random Test</h1>
+            </div>
+            <button class="primary-button" type="button" id="randomStart">Start Test</button>
+          </div>
+          <div class="mock-intro" id="randomIntro">
+            <div>
+              <h2>Instructions</h2>
+              <p>Start a practice session with randomly selected questions. Answer a question and get immediate feedback before moving to the next one. This is a great way to practice without time pressure.</p>
+            </div>
+            <div class="instruction-grid">
+              <span>1 question at a time</span>
+              <span>Immediate feedback</span>
+              <span>No time limit</span>
+            </div>
+            <div class="session-config">
+              <label for="randomSetSelector">Question Set:</label>
+              <select id="randomSetSelector"></select>
+            </div>
+            <div class="done-status-row">
+              <span id="randomDoneStatusText"></span>
+              <button class="secondary-action" type="button" id="randomResetDone">Reset Done Questions</button>
+            </div>
+          </div>
+          <div class="random-test-panel hidden" aria-live="polite">
+            <div class="question-top-actions" style="text-align: right; margin-bottom: 1rem;">
+              <button class="primary-button" type="button" id="randomNextTop">Next Question</button>
+            </div>
+            <div class="question-meta" id="randomQuestionMeta"></div>
+            <div class="question-card">
+              <div class="question-type-row">
+                <div class="question-type" id="randomQuestionType"></div>
+                <button class="ai-coach-button" type="button" id="randomAiButton" title="Ask the AWS SAP-C02 Coach about this question">
+                  <span class="ai-coach-icon" aria-hidden="true">AI</span> Ask AI Coach
+                </button>
+              </div>
+              <h2 class="question-prompt" id="randomQuestionPrompt">Loading question...</h2>
+              <form class="answer-list" id="randomAnswerForm" aria-labelledby="randomQuestionPrompt"></form>
+              <div class="feedback-panel hidden" id="randomFeedback" role="status"></div>
+              <div class="question-actions">
+                <button class="primary-button" type="button" id="randomSubmit">Submit Answer</button>
+                <button class="secondary-action" type="button" id="randomMarkDone">Mark as Done</button>
+                <button class="secondary-action" type="button" id="randomNext">Next Question</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-timed" data-view="timed" aria-labelledby="timedTitle">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Practice Mode</span>
+              <h1 id="timedTitle">Timed Quiz</h1>
+            </div>
+            <div class="exam-header-actions">
+              <div class="timer-display" id="quizTimer" aria-label="Quiz timer" aria-live="polite">40:00</div>
+              <button class="primary-button" type="button" id="timedStart">Start Quiz</button>
+            </div>
+          </div>
+          <div class="mock-intro" id="timedIntro">
+            <div>
+              <h2>Instructions</h2>
+              <p>This quiz consists of 20 questions to be completed in 40 minutes. Your answers are saved as you progress. You can navigate between questions using the palette. The quiz will be submitted automatically when the time expires.</p>
+            </div>
+            <div class="instruction-grid">
+              <span>20 questions</span>
+              <span>40 minute timer</span>
+              <span>Review before finishing</span>
+            </div>
+            <div class="session-config">
+              <label for="timedSetSelector">Question Set:</label>
+              <select id="timedSetSelector"></select>
+            </div>
+          </div>
+          <div class="quiz-layout hidden" id="quizWorkspace">
+            <aside class="quiz-palette-panel" aria-label="Question palette">
+              <div class="palette-header">
+                <span>Question Palette</span>
+                <strong id="quizProgressText">0 / 20 answered</strong>
+              </div>
+              <div class="question-palette" id="quizPalette"></div>
+              <button class="finish-button" type="button" id="quizFinish">Finish Quiz</button>
+            </aside>
+            <div class="question-card quiz-card">
+              <div class="question-meta" id="quizQuestionMeta"></div>
+              <div class="question-type" id="quizQuestionType"></div>
+              <h2 class="question-prompt" id="quizQuestionPrompt">Loading quiz...</h2>
+              <form class="answer-list" id="quizAnswerForm" aria-labelledby="quizQuestionPrompt"></form>
+              <div class="question-actions">
+                <button class="secondary-action" type="button" id="quizPrevious">Previous</button>
+                <button class="primary-button" type="button" id="quizNext">Next</button>
+              </div>
+            </div>
+          </div>
+          <div class="result-page hidden" id="quizResult" aria-live="polite">
+            <div class="result-summary">
+              <span class="eyebrow">Quiz Complete</span>
+              <h2 id="quizResultTitle">Result</h2>
+              <p id="quizResultText"></p>
+              <button class="primary-button" type="button" id="quizRestart">Start New Quiz</button>
+            </div>
+            <div class="result-grid">
+              <dl class="stat-card">
+                <dt>Score</dt>
+                <dd id="quizScore">0%</dd>
+              </dl>
+              <dl class="stat-card filterable" id="quizCorrectTile" role="button" tabindex="0" aria-pressed="false">
+                <dt>Correct</dt>
+                <dd id="quizCorrectCount">0</dd>
+              </dl>
+              <dl class="stat-card filterable" id="quizIncorrectTile" role="button" tabindex="0" aria-pressed="false">
+                <dt>Incorrect</dt>
+                <dd id="quizIncorrectCount">0</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Answered</dt>
+                <dd id="quizAnsweredCount">0</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Time Used</dt>
+                <dd id="quizTimeUsed">0:00</dd>
+              </dl>
+            </div>
+            <div class="result-list" id="quizResultList"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-mock" data-view="mock" aria-labelledby="mockTitle">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Exam Mode</span>
+              <h1 id="mockTitle">SAP-C02 Mock Exam</h1>
+              <p>Complete a 75-question certification-style exam with review, marking, and final submission flow.</p>
+            </div>
+            <div class="exam-header-actions">
+              <div class="timer-display" id="mockTimer" aria-label="Mock exam timer" aria-live="polite">180:00</div>
+              <button class="primary-button" type="button" id="mockStart">Begin Mock Exam</button>
+            </div>
+          </div>
+          <div class="mock-intro" id="mockIntro">
+            <div>
+              <h2>Exam Instructions</h2>
+              <p>You will have 3 hours to answer 75 questions. You may move forward and backward, jump through the question palette, and mark questions for review before final submission.</p>
+            </div>
+            <div class="instruction-grid">
+              <span>75 questions</span>
+              <span>3 hour timer</span>
+              <span>Review before submit</span>
+            </div>
+            <fieldset class="mock-source" id="mockSource">
+              <legend>Question Paper Source</legend>
+              <label class="mock-source-option">
+                <input type="radio" name="mockSource" value="all" id="mockSourceAll" checked>
+                <span class="mock-source-copy">
+                  <strong>All question banks</strong>
+                  <small>Combines every bank in <code>data/</code> and draws 75 questions that follow the official SAP-C02 domain weighting (26% / 29% / 25% / 20%) as closely as the pool allows.</small>
+                </span>
+              </label>
+              <label class="mock-source-option">
+                <input type="radio" name="mockSource" value="single" id="mockSourceSingle">
+                <span class="mock-source-copy">
+                  <strong>A single question bank</strong>
+                  <small>Only banks holding at least 75 questions can produce a full paper, so only those are listed.</small>
+                </span>
+              </label>
+              <div class="mock-set-picker hidden" id="mockSetPicker">
+                <label for="mockSetSelector">Question bank:</label>
+                <select id="mockSetSelector"></select>
+              </div>
+            </fieldset>
+            <div class="mock-prepare" id="mockPrepare">
+              <p class="mock-prepare-note" id="mockPrepareNote">Each attempt draws a fresh, randomized set of 75 questions on the fly from the source you pick above.</p>
+              <div class="progress-track hidden" id="mockPrepareTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="mockPrepareFill"></div>
+              </div>
+              <p class="mock-prepare-status hidden" id="mockPrepareStatus" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="mock-workspace hidden" id="mockWorkspace">
+            <div class="mock-status-bar">
+              <span id="mockProgressText" aria-live="polite">0 / 75 answered</span>
+              <span id="mockMarkedText" aria-live="polite">0 marked for review</span>
+              <div class="mock-status-actions">
+                <button class="secondary-action" type="button" id="mockReviewButton">Review All</button>
+                <button class="finish-button" type="button" id="mockEndTest">End Test</button>
+              </div>
+            </div>
+            <div class="mock-layout">
+              <div class="question-card mock-card">
+                <div class="question-meta" id="mockQuestionMeta"></div>
+                <div class="question-type" id="mockQuestionType"></div>
+                <h2 class="question-prompt" id="mockQuestionPrompt">Loading exam...</h2>
+                <form class="answer-list" id="mockAnswerForm" aria-labelledby="mockQuestionPrompt"></form>
+                <div class="question-actions exam-actions">
+                  <button class="secondary-action" type="button" id="mockPrevious">Previous</button>
+                  <button class="review-toggle" type="button" id="mockMarkReview">Mark for Review</button>
+                  <button class="primary-button" type="button" id="mockNext">Next</button>
+                </div>
+              </div>
+              <aside class="exam-palette-panel" aria-label="Mock exam question palette">
+                <div class="palette-header">
+                  <span>Question Palette</span>
+                  <strong>Jump to any question</strong>
+                </div>
+                <div class="exam-palette" id="mockPalette"></div>
+                <div class="palette-legend" aria-label="Palette legend">
+                  <span><span class="legend-box current"></span>Current</span>
+                  <span><span class="legend-box answered"></span>Answered</span>
+                  <span><span class="legend-box marked"></span>Marked</span>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <div class="mock-review-screen hidden" id="mockReviewScreen">
+            <div class="review-header">
+              <div>
+                <span class="eyebrow">Review Screen</span>
+                <h2>Review Your Exam</h2>
+                <p>Confirm unanswered and marked questions before submitting your exam.</p>
+              </div>
+              <div class="review-actions">
+                <button class="secondary-action" type="button" id="mockReturnExam">Return to Exam</button>
+                <button class="finish-button" type="button" id="mockSubmitRequest">Submit Exam</button>
+              </div>
+            </div>
+            <div class="result-grid">
+              <dl class="stat-card">
+                <dt>Answered</dt>
+                <dd id="mockReviewAnswered">0</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Unanswered</dt>
+                <dd id="mockReviewUnanswered">75</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Marked</dt>
+                <dd id="mockReviewMarked">0</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Remaining</dt>
+                <dd id="mockReviewTime">180:00</dd>
+              </dl>
+            </div>
+            <div class="review-list" id="mockReviewList"></div>
+          </div>
+          <div class="result-page hidden" id="mockResult" aria-live="polite">
+            <div class="result-summary">
+              <span class="eyebrow">Mock Exam Complete</span>
+              <h2 id="mockResultTitle">Result</h2>
+              <p id="mockResultText"></p>
+              <button class="primary-button" type="button" id="mockRestart">Start New Mock Exam</button>
+            </div>
+            <div class="result-grid">
+              <dl class="stat-card">
+                <dt>Answered</dt>
+                <dd id="mockAnsweredCount">0</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Score</dt>
+                <dd id="mockScore">0%</dd>
+              </dl>
+              <dl class="stat-card filterable" id="mockCorrectTile" role="button" tabindex="0" aria-pressed="false">
+                <dt>Correct</dt>
+                <dd id="mockCorrectCount">0</dd>
+              </dl>
+              <dl class="stat-card filterable" id="mockIncorrectTile" role="button" tabindex="0" aria-pressed="false">
+                <dt>Incorrect</dt>
+                <dd id="mockIncorrectCount">0</dd>
+              </dl>
+            </div>
+            <div class="result-list" id="mockResultList"></div>
+          </div>
+          <div class="modal-backdrop hidden" id="mockConfirmModal" role="presentation">
+            <div class="confirmation-dialog" role="dialog" aria-modal="true" aria-labelledby="mockConfirmTitle">
+              <h2 id="mockConfirmTitle">Submit exam?</h2>
+              <p id="mockConfirmText">You are about to submit your mock exam. You cannot change answers after submission.</p>
+              <div class="dialog-actions">
+                <button class="secondary-action" type="button" id="mockCancelSubmit">Cancel</button>
+                <button class="finish-button" type="button" id="mockConfirmSubmit">Submit Exam</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-stats" data-view="stats" aria-labelledby="statsTitle">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Insights</span>
+              <h1 id="statsTitle">Statistics</h1>
+              <p>Performance dashboard framework for future quiz attempts and trends.</p>
+            </div>
+            <button class="secondary-action" type="button" id="statsRefresh">Refresh Stats</button>
+          </div>
+          <div id="statsContent">
+            <div class="stats-grid">
+              <dl class="stat-card">
+                <dt>Attempts</dt>
+                <dd id="statsTotalAttempts">0</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Average Score</dt>
+                <dd id="statsAverageScore">--</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Best Score</dt>
+                <dd id="statsBestScore">--</dd>
+              </dl>
+              <dl class="stat-card">
+                <dt>Study Time</dt>
+                <dd id="statsStudyTime">0h 0m</dd>
+              </dl>
+            </div>
+
+            <div class="chart-grid">
+              <div class="chart-container">
+                <h3>Score by Domain</h3>
+                <div class="chart-canvas-wrap">
+                  <canvas id="domainRadarChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-container">
+                <h3>Recent Attempts</h3>
+                <div class="chart-canvas-wrap">
+                  <canvas id="historyBarChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <h2>Attempt History</h2>
+            </div>
+            <div class="history-table-container">
+              <table class="history-table" id="statsHistoryTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Score</th>
+                    <th>Time Used</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="empty-state hidden" id="statsEmptyState">
+            <h2>No Data Available</h2>
+            <p>Complete a quiz or mock exam to see your performance statistics.</p>
+          </div>
+        </section>
+
+        <section class="view" id="view-upload" data-view="upload" aria-labelledby="uploadTitle">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Question Bank</span>
+              <h1 id="uploadTitle">Upload New Questions</h1>
+              <p>Import questions from a .docx file to expand your study materials.</p>
+            </div>
+          </div>
+          <div class="upload-panel">
+            <div class="upload-instructions">
+              <h2>File Format Instructions</h2>
+              <p>To successfully import questions, your <strong>.docx</strong> file must follow a strict format. Each question must be separated by three dashes (---).</p>
+              <p>The structure for each question should be:</p>
+              <pre><code>Question 1: [The question text...]
+Type: [Single Choice/Multiple Choice]
+Domain: [e.g., Design for New Solutions]
+A. [Option A text]
+B. [Option B text]
+C. [Option C text]
+D. [Option D text]
+...
+Answer: [Correct letter(s), e.g., A or A,C]
+Explanation: [Detailed explanation text...]
+---</code></pre>
+              <p><strong>Important:</strong> The file must contain at least 20 questions to be considered a valid question set.</p>
+              <p>After parsing, you'll be asked to pick this project's <code>data</code> folder so the new set can be saved there as the next available <code>setN.json</code> file. This requires a Chromium-based browser (Chrome or Edge).</p>
+            </div>
+            <div class="upload-box">
+              <h3>Select a .docx file to upload</h3>
+              <input type="file" id="docUploader" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="margin-bottom: 1rem;">
+              <button class="primary-button" id="parseFileButton">Parse and Save Questions</button>
+              <div class="upload-status" id="uploadStatus" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-guide" data-view="guide" aria-labelledby="guideTitle">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Help</span>
+              <h1 id="guideTitle">User Guide</h1>
+              <p>Everything you need to know to study effectively with TestMaster, from picking a practice mode to reading your results.</p>
+            </div>
+          </div>
+
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="User guide sections">
+              <span class="doc-toc-title">On this page</span>
+              <a href="#guide-overview">Overview</a>
+              <a href="#guide-navigation">Getting Around</a>
+              <a href="#guide-random">Random Test</a>
+              <a href="#guide-timed">Timed Quiz</a>
+              <a href="#guide-mock">Mock Exam</a>
+              <a href="#guide-ai-coach">Ask AI Coach</a>
+              <a href="#guide-results">Reading Your Results</a>
+              <a href="#guide-stats">Statistics</a>
+              <a href="#guide-sets">Question Sets</a>
+              <a href="#guide-upload">Uploading Questions</a>
+              <a href="#guide-data">Your Data & Privacy</a>
+              <a href="#guide-faq">Troubleshooting</a>
+            </nav>
+
+            <article class="doc-content">
+              <section class="doc-section" id="guide-overview">
+                <span class="doc-kicker">Start Here</span>
+                <h2>Overview</h2>
+                <p>AWS SAP-C02 TestMaster is a practice platform for the AWS Certified Solutions Architect – Professional exam. It offers three ways to study &mdash; quick one-at-a-time questions, a short timed quiz, and a full-length mock exam &mdash; plus a statistics dashboard that tracks your progress across attempts.</p>
+                <p>The app runs entirely in your browser (or as a desktop app on Windows). Sign in with your Google account on the welcome screen to access it; your progress, answers, and attempt history are then saved locally on your device, namespaced to your signed-in account.</p>
+              </section>
+
+              <section class="doc-section" id="guide-navigation">
+                <h2>Getting Around</h2>
+                <p>Use the top navigation bar (or the menu button on smaller screens) to switch between modes. The current section is always highlighted.</p>
+                <h3>Question Details</h3>
+                <p>In every mode, a row of chips above each question shows where it came from and what it is: the <strong>question bank</strong> (highlighted in blue), then the question number, the SAP-C02 domain, the difficulty, and whether it takes a single or multiple answers. In a Mock Exam drawn from all banks, the bank chip changes from question to question, since the paper mixes them.</p>
+                <h3>Dark Mode</h3>
+                <p>Click the <strong>◐</strong> icon in the top-right corner to switch between light and dark themes. Your choice is remembered the next time you open the app.</p>
+                <h3>Keyboard Shortcuts</h3>
+                <p>Jump between sections without touching the mouse using <kbd>Alt</kbd> plus a letter:</p>
+                <div class="doc-table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Shortcut</th><th>Goes to</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><kbd>Alt</kbd> + <kbd>H</kbd></td><td>Home</td></tr>
+                      <tr><td><kbd>Alt</kbd> + <kbd>R</kbd></td><td>Random Test</td></tr>
+                      <tr><td><kbd>Alt</kbd> + <kbd>T</kbd></td><td>Timed Quiz</td></tr>
+                      <tr><td><kbd>Alt</kbd> + <kbd>M</kbd></td><td>Mock Exam</td></tr>
+                      <tr><td><kbd>Alt</kbd> + <kbd>S</kbd></td><td>Statistics</td></tr>
+                      <tr><td><kbd>Alt</kbd> + <kbd>G</kbd></td><td>User Guide</td></tr>
+                      <tr><td><kbd>Alt</kbd> + <kbd>A</kbd></td><td>Technical Architecture</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="doc-section" id="guide-random">
+                <h2>Random Test</h2>
+                <p>The most flexible way to study. Pick a question set and answer questions one at a time, in random order, with immediate feedback after each submission &mdash; correct/incorrect, the right answer, and the explanation.</p>
+                <ul>
+                  <li><strong>Mark as Done</strong> &mdash; permanently excludes a question from future Random Test sessions for that set, so you can focus on questions you haven't mastered yet. This flag is remembered even after you close the app.</li>
+                  <li><strong>Reset Progress</strong> &mdash; clears all "done" flags for the currently selected set from the intro screen, if you want to start over.</li>
+                </ul>
+                <p>Random Test has no timer and no scoring &mdash; it's meant for low-pressure, question-by-question learning.</p>
+              </section>
+
+              <section class="doc-section" id="guide-timed">
+                <h2>Timed Quiz</h2>
+                <p>A focused, 20-question quiz with a 40-minute countdown timer, meant to simulate a short section of the real exam.</p>
+                <ul>
+                  <li>Navigate freely between questions using <strong>Previous</strong> / <strong>Next</strong> or the question palette; your answers are saved automatically as you go.</li>
+                  <li>The timer keeps running even if you switch away from the Timed Quiz view or close and reopen the app &mdash; it's based on elapsed real time, not just active screen time.</li>
+                  <li>If time runs out, the quiz submits automatically with whatever answers you've selected so far.</li>
+                  <li>Click <strong>Finish Quiz</strong> at any point to submit early.</li>
+                </ul>
+              </section>
+
+              <section class="doc-section" id="guide-mock">
+                <h2>Mock Exam</h2>
+                <p>A full-length, 75-question simulation with a 3-hour timer &mdash; the closest thing to sitting the real SAP-C02 exam.</p>
+                <h3>Choosing your question paper</h3>
+                <p>Before you begin, pick where the paper is drawn from:</p>
+                <ul>
+                  <li><strong>All question banks</strong> &mdash; every bank in <code>data/</code> is combined into one pool and 75 questions are drawn from it following the official SAP-C02 domain weighting: 26% Design Solutions for Organizational Complexity, 29% Design for New Solutions, 25% Continuous Improvement for Existing Solutions, 20% Accelerate Workload Migration and Modernization (19 / 22 / 19 / 15 questions). If a domain is thin in the pool, the shortfall is topped up from the remaining questions so you always get a full paper.</li>
+                  <li><strong>A single question bank</strong> &mdash; the paper comes from one bank only. Because a full paper needs 75 questions, the dropdown lists only banks that hold at least that many; the same domain weighting is applied within the bank as far as its own mix allows.</li>
+                </ul>
+                <p>Either way, the paper is drawn fresh each attempt, and the status line under the button reports the domain mix you actually got before you start.</p>
+                <h3>During the exam</h3>
+                <ul>
+                  <li><strong>Question palette</strong> &mdash; jump to any question directly; answered questions and questions marked for review are color-coded.</li>
+                  <li><strong>Mark for Review</strong> &mdash; flag a question to revisit later without losing your place.</li>
+                  <li><strong>Review Screen</strong> &mdash; before submitting, see a full breakdown of answered, unanswered, and marked questions, with the remaining time.</li>
+                  <li><strong>Submit confirmation</strong> &mdash; you'll be warned if you have unanswered or marked questions before the exam locks in your answers.</li>
+                </ul>
+              </section>
+
+              <section class="doc-section" id="guide-ai-coach">
+                <h2>Ask AI Coach</h2>
+                <p><strong>Ask AI Coach</strong> is available in two places, deliberately not during a timed/graded attempt itself:</p>
+                <ul>
+                  <li><strong>Random Test</strong> &mdash; next to every question, since Random Test is untimed and has no scoring to protect.</li>
+                  <li><strong>Timed Quiz and Mock Exam results</strong> &mdash; only after you submit, on each question in the filtered Correct/Incorrect revision list (see <a href="#guide-results">Reading Your Results</a>). It's not shown while the quiz or exam is still in progress.</li>
+                </ul>
+                <p>Clicking it opens a panel docked to the right, below the header, automatically submits the question and its answer options, and shows the AI's explanation right there &mdash; no copying, no switching tabs. The rest of the page reflows to make room rather than being covered, so the question and header stay fully visible and usable. Click anywhere outside the panel (or press <kbd>Esc</kbd>) to close it.</p>
+                <h3>First-time setup: a free Groq API key</h3>
+                <p>This panel calls <a href="https://groq.com/" target="_blank" rel="noopener noreferrer">Groq's</a> free API, running the open-weight <strong>openai/gpt-oss-120b</strong> model driven by the <strong>Exam Tip Engine</strong> prompt in <code>config.js</code>. The first time you click Ask AI Coach, you'll be asked to paste a Groq API key:</p>
+                <ol>
+                  <li>Get a free key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a> &mdash; no credit card required.</li>
+                  <li>Paste it into the panel and click <strong>Save Key &amp; Ask</strong>.</li>
+                </ol>
+                <div class="doc-callout">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9432;</span>
+                  <p>The key is saved only in this browser's <code>LocalStorage</code> and sent only to Groq's API &mdash; never to any server of ours. Groq's free tier (14,400 requests/day, 30/minute) has no cost and no credit card requirement, and easily covers normal personal use. Change or replace the key any time from the <strong>Change AI coach key</strong> link at the bottom of the sidebar.</p>
+                </div>
+                <div class="doc-callout">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9432;</span>
+                  <p><code>openai/gpt-oss-120b</code> is a smaller, open-weight model rather than a proprietary flagship one &mdash; answers may occasionally be less precise, or skip one of the seven required sections, compared to a larger closed model. This is a deliberate cost/accuracy tradeoff, not a bug.</p>
+                </div>
+              </section>
+
+              <section class="doc-section" id="guide-results">
+                <h2>Reading Your Results</h2>
+                <p>Both Timed Quiz and Mock Exam show the same kind of results screen after you submit: your score, how many questions you answered, and a per-question list.</p>
+                <p>Every question in that list &mdash; filtered or not &mdash; shows all of its answer options, colour-coded so you can compare the option you picked against the ones you didn't: <strong>green</strong> for a correct option you selected, <strong>orange</strong> for a correct option you missed, and <strong>red</strong> for an option you selected that was wrong. Options are tagged <strong>Your answer</strong> and <strong>Correct answer</strong>; an untagged option was neither.</p>
+                <p>Click the <strong>Correct</strong> or <strong>Incorrect</strong> summary tile to filter the question list down to just those questions. In this filtered view, each question expands to show:</p>
+                <ul>
+                  <li>The answer you selected (or "Not answered").</li>
+                  <li>An <strong>Explanation</strong> button (for incorrect questions that have an explanation) that reveals the full explanation, so you can understand exactly why an answer was right or wrong. The correct answer itself is already marked in the option list above it.</li>
+                  <li>An <strong>Ask AI Coach</strong> button (see <a href="#guide-ai-coach">Ask AI Coach</a>) to dig deeper into any question, correct or incorrect.</li>
+                </ul>
+                <p>Click the tile again, or the <strong>Show all questions</strong> button, to return to the full list.</p>
+              </section>
+
+              <section class="doc-section" id="guide-stats">
+                <h2>Statistics</h2>
+                <p>The Statistics dashboard aggregates every Timed Quiz and Mock Exam attempt you've completed:</p>
+                <ul>
+                  <li><strong>Summary cards</strong> &mdash; total attempts, average score, best score, and total study time.</li>
+                  <li><strong>Score by Domain</strong> radar chart &mdash; shows your accuracy across different SAP-C02 exam domains, so you can see where to focus your remaining study time.</li>
+                  <li><strong>Recent Attempts</strong> bar chart &mdash; your last 10 attempt scores at a glance.</li>
+                  <li><strong>Attempt history table</strong> &mdash; every attempt with its date, type, score, and time used.</li>
+                </ul>
+                <div class="doc-callout">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9432;</span>
+                  <p>The dashboard only appears once you've completed at least one Timed Quiz or Mock Exam attempt.</p>
+                </div>
+              </section>
+
+              <section class="doc-section" id="guide-sets">
+                <h2>Question Sets</h2>
+                <p>Every practice mode has a <strong>Question Set</strong> selector. The app ships with several bundled sets covering different practice questions; any question sets you import via Upload appear in the same dropdown, in every mode.</p>
+              </section>
+
+              <section class="doc-section" id="guide-upload">
+                <h2>Uploading Your Own Questions</h2>
+                <p>The Upload page lets you add a new question bank from a specially formatted <code>.docx</code> file. Each question block must be separated by three dashes (<code>---</code>), and the file needs at least 20 questions. See the Upload page itself for the exact structure required.</p>
+                <div class="doc-callout warning">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p>Saving an uploaded set requires <strong>Chrome or Edge</strong> &mdash; it relies on the File System Access API to write the new set directly into the app's <code>data</code> folder. Other browsers can't save the file, though all other features work everywhere.</p>
+                </div>
+                <p>On success, you'll be asked to pick this project's <code>data</code> folder once; the new set is saved as the next available <code>setN.json</code> and immediately shows up as a selectable set everywhere.</p>
+              </section>
+
+              <section class="doc-section" id="guide-data">
+                <h2>Your Data & Privacy</h2>
+                <p>TestMaster doesn't have a backend or a database of its own. Everything &mdash; your in-progress sessions, saved answers, timer state, "done" flags, attempt history, and theme preference &mdash; is stored locally in your browser's <code>LocalStorage</code>, namespaced to your signed-in Google account so it never leaves your browser.</p>
+                <p>This also means your local data is tied to a specific browser profile and device. Clearing your browser's site data for this app (or switching browsers/computers) will reset your progress and statistics.</p>
+                <p>Sign-in only identifies you &mdash; it requests the minimal <code>openid email profile</code> scopes and nothing else. You can revoke access at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions page</a>.</p>
+                <h3>Refreshing the page doesn't sign you out</h3>
+                <p>Reloading the page (or reopening the app) picks your session back up automatically &mdash; you won't be asked to sign in again, and you won't see a Google account-picker popup, just for refreshing. You stay signed in until you explicitly sign out or the 10-minute idle timeout kicks in (see below), whichever comes first.</p>
+                <h3>Your history follows you back in</h3>
+                <p>Your statistics and attempt history are tied to your Google account, not to a single sign-in session. Sign out (or get signed out automatically &mdash; see below) and sign back in with the same Google account on the same browser, and your Statistics page, attempt history, and Random Test "done" flags are exactly as you left them.</p>
+                <h3>Signing out clears your in-progress session</h3>
+                <p>Signing out &mdash; whether you click <strong>Sign Out</strong> yourself or get signed out automatically after being idle (see below) &mdash; clears any in-progress Timed Quiz or Mock Exam (including its timer and answers) along with your cached sign-in, so nothing is left behind for the next person to use this browser. This does <strong>not</strong> touch your Statistics, attempt history, "done" flags, or your saved AI Coach API key, which stay put and come right back the next time you sign in.</p>
+                <h3>Automatic sign-out after 10 minutes idle</h3>
+                <p>To protect your session, TestMaster signs you out automatically after <strong>10 minutes with no activity</strong> (no clicks, key presses, scrolling, or mouse movement). You'll land back on the welcome screen with a message explaining why. If you were mid-way through a Timed Quiz or Mock Exam when this happens, that attempt is cleared (see above) rather than resumed &mdash; sign in again to start a fresh one.</p>
+              </section>
+
+              <section class="doc-section" id="guide-faq">
+                <h2>Troubleshooting</h2>
+                <h3>My Timed Quiz or Mock Exam didn't save my progress</h3>
+                <p>Make sure your browser allows LocalStorage for this site (private/incognito windows sometimes restrict or clear it) and that you're not clearing site data between sessions.</p>
+                <h3>The Upload button says my browser isn't supported</h3>
+                <p>Uploading requires the File System Access API, currently available only in Chromium-based browsers (Chrome, Edge). Try one of those.</p>
+                <h3>I want to restart a set from scratch</h3>
+                <p>In Random Test, use <strong>Reset Progress</strong> to clear "done" flags for a set. For Timed Quiz or Mock Exam, use <strong>Start New Quiz</strong> / <strong>Start New Mock Exam</strong> on the results screen, or just start the mode again &mdash; a fresh, in-progress session always replaces a completed one.</p>
+              </section>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-architecture" data-view="architecture" aria-labelledby="architectureTitle">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Reference</span>
+              <h1 id="architectureTitle">Technical Architecture</h1>
+              <p>How AWS SAP-C02 TestMaster is put together: the runtime, the module boundaries, the data flow, and the desktop packaging.</p>
+            </div>
+          </div>
+
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Architecture sections">
+              <span class="doc-toc-title">On this page</span>
+              <a href="#arch-overview">Overview</a>
+              <a href="#arch-diagram">Architecture Diagram</a>
+              <a href="#arch-shell">App Shell & Routing</a>
+              <a href="#arch-modules">Module Reference</a>
+              <a href="#arch-data-pipeline">Question Data Pipeline</a>
+              <a href="#arch-modes">Practice Mode State</a>
+              <a href="#arch-storage">LocalStorage Schema</a>
+              <a href="#arch-upload">Upload Pipeline</a>
+              <a href="#arch-auth">Google Sign-In &amp; the Login Gate</a>
+              <a href="#arch-analytics">Analytics Pipeline</a>
+              <a href="#arch-desktop">Desktop Packaging</a>
+              <a href="#arch-limitations">Known Limitations</a>
+              <a href="#arch-extending">Extending the App</a>
+            </nav>
+
+            <article class="doc-content">
+              <section class="doc-section" id="arch-overview">
+                <span class="doc-kicker">Design Principles</span>
+                <h2>Overview</h2>
+                <p>TestMaster is a vanilla HTML/CSS/JavaScript single-page application &mdash; no build step, no bundler, no framework, and no backend. Every <code>js/*.js</code> file attaches a small module to a shared <code>window.TestMaster</code> namespace, and <code>index.html</code> loads them all as plain <code>&lt;script&gt;</code> tags in dependency order.</p>
+                <p>The same static files run two ways:</p>
+                <ul>
+                  <li><strong>In a browser</strong> &mdash; served by any static file server (e.g. <code>python -m http.server</code>), so <code>fetch()</code> can load the bundled question JSON without hitting CORS restrictions.</li>
+                  <li><strong>As a Windows desktop app</strong> &mdash; an Electron shell (<code>electron/main.js</code>) starts a local HTTP server over the project root and loads it into a native window, so the exact same code runs unmodified in both contexts.</li>
+                </ul>
+                <p>There is still no server-side persistence: all state lives in the browser's <code>LocalStorage</code> by default. The one place the app writes outside <code>LocalStorage</code> is the Upload feature, which saves a new question set file via the File System Access API. Access to the app itself is gated behind Google Sign-In (see <a href="#arch-auth">Google Sign-In &amp; the Login Gate</a>). One feature does call an external API with real payload data: <a href="#guide-ai-coach">Ask AI Coach</a> sends the current question's text directly from the browser to Groq's API.</p>
+              </section>
+
+              <section class="doc-section" id="arch-diagram">
+                <h2>Architecture Diagram</h2>
+                <div class="arch-diagram" role="img" aria-label="Layered architecture: browser or Electron window renders index.html and CSS, app.js bootstraps core and feature modules, which read and write data files and LocalStorage.">
+                  <div class="arch-tier">
+                    <div class="arch-tier-label">Runtime</div>
+                    <div class="arch-boxes">
+                      <div class="arch-box"><strong>Browser</strong><span>Any modern browser, served statically</span></div>
+                      <div class="arch-box"><strong>Electron Window</strong><span>electron/main.js + local HTTP server (serve-handler)</span></div>
+                    </div>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true"></div>
+                  <div class="arch-tier">
+                    <div class="arch-tier-label">App Shell</div>
+                    <div class="arch-boxes">
+                      <div class="arch-box accent"><strong>index.html</strong><span>Single-page shell; all views are hash-routed sections</span></div>
+                      <div class="arch-box"><strong>css/*.css</strong><span>style, dark, docs, responsive</span></div>
+                      <div class="arch-box"><strong>app.js</strong><span>Bootstraps every module on load</span></div>
+                    </div>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true"></div>
+                  <div class="arch-tier">
+                    <div class="arch-tier-label">Core Modules</div>
+                    <div class="arch-boxes">
+                      <div class="arch-box blue"><strong>ui.js</strong><span>Routing, theme, shortcuts</span></div>
+                      <div class="arch-box blue"><strong>question-engine.js</strong><span>Fetch, normalize, shuffle</span></div>
+                      <div class="arch-box blue"><strong>view-helpers.js</strong><span>Set selector, rendering</span></div>
+                      <div class="arch-box blue"><strong>storage.js</strong><span>LocalStorage API</span></div>
+                      <div class="arch-box blue"><strong>timer.js</strong><span>Countdown timer factory</span></div>
+                      <div class="arch-box blue"><strong>file-sets.js</strong><span>Uploaded-set discovery/writes</span></div>
+                      <div class="arch-box blue"><strong>auth.js</strong><span>Google sign-in, access token</span></div>
+                      <div class="arch-box blue"><strong>auth-gate.js</strong><span>Blocks the app until signed in</span></div>
+                    </div>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true"></div>
+                  <div class="arch-tier">
+                    <div class="arch-tier-label">Feature Modules</div>
+                    <div class="arch-boxes">
+                      <div class="arch-box"><strong>random.js</strong></div>
+                      <div class="arch-box"><strong>quiz.js</strong></div>
+                      <div class="arch-box"><strong>mock.js</strong></div>
+                      <div class="arch-box"><strong>analytics.js</strong></div>
+                      <div class="arch-box"><strong>upload.js</strong></div>
+                      <div class="arch-box"><strong>account-ui.js</strong></div>
+                    </div>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true"></div>
+                  <div class="arch-tier">
+                    <div class="arch-tier-label">Data & Persistence</div>
+                    <div class="arch-boxes">
+                      <div class="arch-box accent"><strong>data/*.json</strong><span>Bundled &amp; uploaded question banks</span></div>
+                      <div class="arch-box accent"><strong>LocalStorage</strong><span>Sessions, answers, stats (per-user), theme</span></div>
+                      <div class="arch-box accent"><strong>File System Access API</strong><span>Writes new setN.json (Chromium only)</span></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="doc-section" id="arch-shell">
+                <h2>App Shell &amp; Routing</h2>
+                <p><code>index.html</code> contains every view as a sibling <code>&lt;section class="view" data-view="..."&gt;</code> inside one <code>.content</code> container. <code>ui.js</code> owns navigation:</p>
+                <ul>
+                  <li>Any element with a <code>data-nav</code> attribute (top nav links, sidebar links, home page mode cards) is a navigation trigger.</li>
+                  <li>Clicking one pushes a <code>history</code> entry for <code>#&lt;view&gt;</code> and toggles the matching <code>[data-view]</code> section's <code>active</code> class &mdash; there's no client-side router library, just hash matching.</li>
+                  <li>Activating a view dispatches a <code>testmaster:view-change</code> <code>CustomEvent</code> on <code>window</code>, which feature modules listen for to refresh their set selector or resume an in-progress session.</li>
+                  <li><code>Alt</code>+letter keyboard shortcuts and the dark/light theme toggle (persisted to <code>LocalStorage</code>) are also owned by <code>ui.js</code>.</li>
+                </ul>
+              </section>
+
+              <section class="doc-section" id="arch-modules">
+                <h2>Module Reference</h2>
+                <h3>Application Shell</h3>
+                <div class="doc-card-grid">
+                  <div class="doc-card"><h4><code>app.js</code></h4><p>Entry point. Builds the shared <code>appState</code> object and calls each module's <code>init*Shell</code> function in order.</p></div>
+                  <div class="doc-card"><h4><code>ui.js</code></h4><p>Hash-based view routing, dark/light theme toggle, keyboard shortcuts, toast notifications.</p></div>
+                  <div class="doc-card"><h4><code>utils.js</code></h4><p>Tiny DOM query helpers (<code>qs</code>/<code>qsa</code>) and number formatting used throughout.</p></div>
+                </div>
+
+                <h3>Core / Shared Modules</h3>
+                <div class="doc-card-grid">
+                  <div class="doc-card"><h4><code>question-engine.js</code></h4><p>Fetches a question set, normalizes any raw JSON shape into the canonical question object, and provides shuffle/random-selection helpers. Falls back to two built-in placeholder questions if a set fails to load or normalizes to zero valid questions.</p></div>
+                  <div class="doc-card"><h4><code>view-helpers.js</code></h4><p>Lists available question sets (bundled + uploaded), resolves a set key to its JSON path, renders a question into the shared answer-form markup, and grades single/multi-select answers.</p></div>
+                  <div class="doc-card"><h4><code>file-sets.js</code></h4><p>Discovers uploaded sets remembered in <code>LocalStorage</code> and writes new <code>setN.json</code> files into <code>data/</code> via the File System Access API.</p></div>
+                  <div class="doc-card"><h4><code>storage.js</code></h4><p>The only module that touches <code>window.localStorage</code> directly. Provides typed get/set helpers plus higher-level session, timer, answer, and statistics APIs.</p></div>
+                  <div class="doc-card"><h4><code>timer.js</code></h4><p>A persisted, elapsed-time-based countdown timer factory used by both Timed Quiz and Mock Exam, so a timer survives a page reload or an app restart.</p></div>
+                  <div class="doc-card"><h4><code>exam.js</code></h4><p>A minimal shared session-state placeholder (<code>appState.exam</code>); each mode currently keeps its own richer state (<code>appState.quiz</code>, <code>appState.mockExam</code>, <code>appState.random</code>) rather than a unified shape.</p></div>
+                </div>
+
+                <h3>Practice Mode Modules</h3>
+                <div class="doc-card-grid">
+                  <div class="doc-card"><h4><code>random.js</code></h4><p>Random Test: untimed, one question at a time, immediate feedback, and per-question "Mark as Done" tracking keyed by question set.</p></div>
+                  <div class="doc-card"><h4><code>quiz.js</code></h4><p>Timed Quiz: 20 questions, 40-minute timer, question palette, filterable Correct/Incorrect results with per-question answer reveal.</p></div>
+                  <div class="doc-card"><h4><code>mock.js</code></h4><p>Mock Exam: a 75-question paper drawn either from every question bank combined or from one bank you select (only banks with 75+ questions qualify), weighted to the official SAP-C02 domain split; 3-hour timer, mark-for-review, a pre-submission review screen, and the same filterable results view as Timed Quiz. The banks are re-read on the fly (with a progress bar) each time a new attempt starts.</p></div>
+                  <div class="doc-card"><h4><code>analytics.js</code></h4><p>Statistics dashboard: renders summary cards and two Chart.js visualizations (domain radar, recent-attempts bar) from attempt history.</p></div>
+                  <div class="doc-card"><h4><code>upload.js</code></h4><p>Parses a <code>.docx</code> file (via Mammoth.js) into the canonical question shape and hands it to <code>file-sets.js</code> to persist.</p></div>
+                  <div class="doc-card"><h4><code>ai-coach.js</code></h4><p>Backs every "Ask AI Coach" button &mdash; live in <code>random.js</code>, and only in <code>quiz.js</code>/<code>mock.js</code>'s post-submission result rows. Opens a right-side panel, submits the question to Groq's OpenAI-compatible chat completions API (open-weight <code>openai/gpt-oss-120b</code> with automatic fallback) with the Exam Tip Engine system prompt, and renders the Markdown answer in-app. The question's recorded answer and explanation are sent alongside the stem and options, because the prompt is told to validate that answer rather than trust it. Manages the user-supplied API key in <code>LocalStorage</code>.</p></div>
+                </div>
+
+                <h3>Auth Modules</h3>
+                <div class="doc-card-grid">
+                  <div class="doc-card"><h4><code>config.js</code></h4><p>Holds the public Google OAuth Client ID, the Groq model list, the Exam Pattern catalogue, and the Exam Tip Engine system prompt, which is composed from that catalogue so the pattern table has a single source.</p></div>
+                  <div class="doc-card"><h4><code>auth.js</code></h4><p>Google Identity Services sign-in/out, access-token lifecycle, and the <code>testmaster:auth-change</code> event other modules react to.</p></div>
+                  <div class="doc-card"><h4><code>auth-gate.js</code></h4><p>Full-screen welcome/sign-in overlay that hides the entire app shell until <code>auth.js</code> reports a signed-in user.</p></div>
+                  <div class="doc-card"><h4><code>account-ui.js</code></h4><p>The header sign-in control and account popover: renders identity and the sign-out action.</p></div>
+                  <div class="doc-card"><h4><code>idle-logout.js</code></h4><p>Tracks user activity (clicks, keys, scroll, mouse movement) and calls <code>auth.signOut()</code> after 10 minutes with none, while a user is signed in.</p></div>
+                </div>
+
+                <h3>Legacy / Unused Modules</h3>
+                <p>Two modules exist in <code>js/</code> but are <strong>not</strong> loaded by <code>index.html</code> and have no effect on the running app &mdash; kept for reference only:</p>
+                <div class="doc-card-grid">
+                  <div class="doc-card"><h4><code>questions.js</code> <span class="doc-pill legacy">Unused</span></h4><p>An earlier question-set helper (<code>questionService</code>) superseded by <code>view-helpers.js</code>.</p></div>
+                  <div class="doc-card"><h4><code>question-loader.js</code> <span class="doc-pill legacy">Unused</span></h4><p>An earlier single-set loader superseded by the current per-mode <code>buildQuestionSet</code> functions.</p></div>
+                </div>
+              </section>
+
+              <section class="doc-section" id="arch-data-pipeline">
+                <h2>Question Data Pipeline</h2>
+                <p>Every question set on disk (<code>data/set1.json</code> &hellip; <code>data/set5.json</code>, plus anything saved via Upload) is a flat JSON array of raw question objects. Loading always goes through the same normalization contract in <code>question-engine.js</code>, regardless of the source file's exact field names:</p>
+                <div class="doc-table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Raw field (accepted aliases)</th><th>Canonical field</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><code>question</code> / <code>prompt</code> / <code>text</code></td><td><code>prompt</code></td></tr>
+                      <tr><td><code>type</code> (anything starting with "multi" &rarr; multi-select)</td><td><code>type</code>: <code>"single"</code> | <code>"multiple"</code></td></tr>
+                      <tr><td><code>options[]</code> (string or <code>{id/letter, text}</code>)</td><td><code>options[]</code>: <code>{id, text}</code></td></tr>
+                      <tr><td><code>answer</code> / <code>answers</code> / <code>correctAnswers</code></td><td><code>correctAnswers[]</code> (upper-cased letters)</td></tr>
+                      <tr><td><code>domain</code>, <code>difficulty</code>, <code>explanation</code></td><td>passed through as-is (defaulted if missing)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Any raw question missing a prompt, options, or a correct answer is dropped during normalization. If an entire set normalizes to zero valid questions (or fails to fetch), <code>question-engine.js</code> silently falls back to two generic built-in questions so the UI never renders a blank state &mdash; see <a href="#arch-limitations">Known Limitations</a> for why this matters.</p>
+                <p>Set selection flows through <code>view-helpers.js</code>: <code>getAvailableQuestionSets()</code> returns the bundled sets (discovered on the fly by probing <code>data/set1.json</code>, <code>data/set2.json</code>, ... until one 404s) plus any uploaded sets from <code>file-sets.js</code>, <code>populateSetSelector()</code> fills Random Test's and Timed Quiz's <code>&lt;select&gt;</code>, and <code>resolveQuestionSetSource()</code> turns a chosen key into a <code>data/&lt;key&gt;.json</code> path for <code>question-engine.js</code> to fetch. Mock Exam doesn't use a selector at all &mdash; it calls <code>getAvailableQuestionSets()</code> to fetch and combine <em>every</em> bank into one pool before each attempt (see below).</p>
+              </section>
+
+              <section class="doc-section" id="arch-modes">
+                <h2>Practice Mode State</h2>
+                <p>Timed Quiz and Mock Exam share the same lifecycle shape, each owning its own slice of <code>appState</code> (<code>appState.quiz</code> / <code>appState.mockExam</code>):</p>
+                <ol>
+                  <li><strong>Start</strong> &mdash; Timed Quiz shuffles and slices the selected bank to 20 questions immediately. Mock Exam instead fetches and combines <em>every</em> bundled bank on the fly, showing a progress bar as each one loads, then waits for the user to confirm "Start Test" once the combined 75-question set is ready. Either mode restores an in-progress session from <code>storage.loadExamSession()</code> instead, if one exists.</li>
+                  <li><strong>In progress</strong> &mdash; every answer change and navigation saves the current answers and session pointer to <code>LocalStorage</code> immediately, and a persisted <code>timer.js</code> instance keeps counting down based on elapsed wall-clock time.</li>
+                  <li><strong>Finish</strong> &mdash; triggered manually or by timer expiry; computes the score, records the attempt via <code>storage.recordAttempt()</code>, clears the session, and renders the filterable results view.</li>
+                </ol>
+                <p>Random Test (<code>random.js</code>) is simpler and stateless across reloads: it holds an in-memory shuffled pool for the current visit and persists only the per-question "done" flags, keyed by question set.</p>
+              </section>
+
+              <section class="doc-section" id="arch-storage">
+                <h2>LocalStorage Schema</h2>
+                <p>Every key <code>storage.js</code> writes is namespaced under <code>sap-c02-testmaster:</code> and JSON-encoded:</p>
+                <div class="doc-table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Key</th><th>Shape</th><th>Purpose</th><th>Scope</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><code>settings</code></td><td><code>{ theme, updatedAt }</code></td><td>Theme preference</td><td>Shared</td></tr>
+                      <tr><td><code>statistics</code></td><td>Aggregate counters</td><td>Attempts, average/best score, study time</td><td>Per user</td></tr>
+                      <tr><td><code>attempt_history</code></td><td>Array of attempt records</td><td>Backs the Statistics page (list, charts)</td><td>Per user</td></tr>
+                      <tr><td><code>session:&lt;id&gt;</code></td><td><code>{ status, currentIndex, questions, sessionOwner, ... }</code></td><td>Resumable in-progress quiz/mock session</td><td>Shared</td></tr>
+                      <tr><td><code>timer:&lt;id&gt;</code></td><td>Timer state snapshot</td><td>Countdown survives reloads</td><td>Shared</td></tr>
+                      <tr><td><code>answers:&lt;id&gt;</code></td><td><code>{ [questionId]: string[] }</code></td><td>Selected answers for a session</td><td>Shared</td></tr>
+                      <tr><td><code>review:&lt;id&gt;</code></td><td><code>{ [questionId]: true }</code></td><td>Mock Exam "marked for review" flags</td><td>Shared</td></tr>
+                      <tr><td><code>done_questions:&lt;setKey&gt;</code></td><td>Array of question IDs</td><td>Random Test "Mark as Done" per set</td><td>Per user</td></tr>
+                      <tr><td><code>ai-coach:groq-api-key</code></td><td>String</td><td>User-supplied Groq API key for Ask AI Coach</td><td>Shared</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><code>&lt;id&gt;</code> is the session id (<code>"timed-quiz"</code> or <code>"mock-exam"</code>). <code>storage.clearExamSession()</code> clears the session, answers, review flags, and timer together once an attempt finishes. <code>storage.clearActiveSessions()</code> scans for and clears every <code>session:*</code> key this way in one pass; <code>auth.js</code> calls it on explicit sign-out (manual or idle-timeout) so an in-progress attempt never lingers for the next person to sign into this browser &mdash; it deliberately leaves per-user statistics/attempt_history/done_questions untouched.</p>
+                <p><strong>Per-user scope</strong> means the key is additionally prefixed with the signed-in user's stable Google id (<code>sap-c02-testmaster:&lt;sub&gt;:&lt;key&gt;</code>) via <code>storage.setCurrentUser()</code>, which <code>storage.js</code> itself calls in response to <code>testmaster:auth-change</code> &mdash; so two people signed into different Google accounts on the same browser never see each other's history or done-flags. <strong>Shared</strong> keys (in-progress session/timer/answer/review state) are deliberately left un-namespaced: those modules read from storage <em>synchronously at bootstrap</em>, before Google auth can possibly have resolved (it's always asynchronous), so a signed-in user's very first render would otherwise happen under the wrong prefix. <code>random.js</code> and <code>analytics.js</code> additionally listen for <code>testmaster:user-change</code> to refresh their per-user-scoped displays (done-count, statistics) if sign-in resolves or changes while already on that view.</p>
+              </section>
+
+              <section class="doc-section" id="arch-upload">
+                <h2>Upload Pipeline</h2>
+                <p>Custom question banks flow through three modules in sequence:</p>
+                <ol>
+                  <li><strong><code>upload.js</code></strong> reads the selected <code>.docx</code> as an array buffer, extracts raw text with Mammoth.js, splits it into <code>---</code>-delimited blocks (minimum 50), and parses each block's <code>Question</code> / <code>Type</code> / <code>Domain</code> / lettered options / <code>Answer</code> / <code>Explanation</code> lines into the canonical question shape.</li>
+                  <li><strong><code>file-sets.js</code></strong> requests write access to the project's <code>data</code> folder via <code>window.showDirectoryPicker()</code>, determines the next free <code>setN.json</code> name, and writes the parsed questions to it.</li>
+                  <li>The new file name is remembered in <code>LocalStorage</code> (<code>file_sets_index</code>) so <code>view-helpers.js</code> can list it as a selectable set in every mode on subsequent visits, without needing to re-scan the file system.</li>
+                </ol>
+                <div class="doc-callout warning">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p>Both the directory picker and the write itself depend on the File System Access API, which only Chromium-based browsers implement &mdash; there is no fallback download-a-file path for other browsers.</p>
+                </div>
+              </section>
+
+              <section class="doc-section" id="arch-auth">
+                <h2>Google Sign-In &amp; the Login Gate</h2>
+                <p>Sign-in is mandatory: the app shell (<code>.app-shell</code>, everything in the header and the practice-mode views) stays hidden behind a full-screen welcome overlay until <code>auth.js</code> reports a signed-in user, via <a href="https://developers.google.com/identity/oauth2/web/guides/overview" target="_blank" rel="noopener noreferrer">Google Identity Services</a>' client-side token flow (the old <code>gapi.auth2</code> library was sunset in 2023). There is no backend, so this is an authorization flow (an access token), not a verified ID-token/JWT identity flow &mdash; acceptable because the gate only ever needs to know "is someone signed in," never a server-verified identity.</p>
+                <h3>Sign-in</h3>
+                <p><code>auth.js</code> calls <code>google.accounts.oauth2.initTokenClient()</code> requesting the minimal <code>openid email profile</code> scopes, then calls Google's <code>userinfo</code> endpoint with the resulting token to get <code>{ sub, email, name, picture }</code>. It dispatches <code>testmaster:auth-change</code> on every sign-in/out, which <code>storage.js</code>, <code>auth-gate.js</code>, and <code>account-ui.js</code> all listen for independently.</p>
+                <h3>The gate</h3>
+                <p><code>auth-gate.js</code> renders the branded welcome screen (<code>#authGate</code> in <code>index.html</code>) with a "Sign in with Google" button and toggles two CSS classes based on the current user: the gate is shown and <code>.app-shell</code> stays hidden while signed out; once <code>testmaster:auth-change</code> reports a user, the gate hides and the app shell (defaulting to the Home view) becomes visible. No view, route, or feature module needs to know about the gate itself &mdash; it sits entirely outside <code>.app-shell</code> and only ever toggles that one element's visibility.</p>
+                <p>A page reload trusts the cached profile outright rather than re-verifying it with Google: the gate's very first render (before <code>auth.js</code>'s <code>init()</code> has even finished waiting for Google Identity Services to load) uses <code>auth.getCachedUser()</code> &mdash; a synchronous read of the last-known profile from <code>LocalStorage</code> &mdash; to unlock the app immediately. <code>init()</code> itself does the same once it resolves, and deliberately does <strong>not</strong> follow up with a silent <code>requestAccessToken({ prompt: "" })</code> call the way it originally did &mdash; that call is meant to be invisible, but Google can still surface its own account-chooser popup for it, which defeated the entire point. Since nothing in the app calls a Google API with the access token (Drive sync is gone), there was nothing that call was actually protecting. The session now ends only via an explicit sign-out (manual, or <code>idle-logout.js</code>'s 10-minute timeout) &mdash; see <a href="#arch-limitations">Known Limitations</a> for the tradeoff this makes.</p>
+              </section>
+
+              <section class="doc-section" id="arch-analytics">
+                <h2>Analytics Pipeline</h2>
+                <p><code>analytics.js</code> reads <code>attempt_history</code> and <code>statistics</code> from storage whenever the Statistics view activates. Per-domain accuracy for the radar chart is computed by re-grading every stored attempt's saved <code>questions</code>/<code>answers</code> against <code>viewHelpers.isAnswerCorrect()</code> and grouping by each question's <code>domain</code> field. Both charts are rendered with Chart.js and re-themed (grid/label colors) on every render based on the current light/dark theme.</p>
+              </section>
+
+              <section class="doc-section" id="arch-desktop">
+                <h2>Desktop Packaging</h2>
+                <p><code>electron/main.js</code> is the entire Electron main process: on <code>app.whenReady()</code> it starts a local HTTP server (<code>serve-handler</code>) bound to an OS-assigned port over the project root, then opens a <code>BrowserWindow</code> pointed at <code>http://127.0.0.1:&lt;port&gt;/index.html</code>. Context isolation and Node integration are disabled in the renderer (<code>contextIsolation: true</code>, <code>nodeIntegration: false</code>, <code>sandbox: true</code>) &mdash; the desktop app has no elevated capabilities beyond what the same page could do in a regular browser tab.</p>
+                <p><code>package.json</code>'s <code>build</code> field configures <a href="https://www.electron.build/" target="_blank" rel="noopener noreferrer">electron-builder</a> to produce two Windows targets from <code>npm run dist</code>:</p>
+                <ul>
+                  <li><strong>NSIS installer</strong> &mdash; per-user, no admin rights, with Desktop and Start Menu shortcuts.</li>
+                  <li><strong>Portable executable</strong> &mdash; runs directly with no installation step.</li>
+                </ul>
+                <p>Both bundle <code>index.html</code>, <code>css/</code>, <code>js/</code>, <code>data/</code>, and <code>assets/</code> as-is (via <code>asar</code> packaging) &mdash; there's no separate desktop build artifact to keep in sync with the web version.</p>
+              </section>
+
+              <section class="doc-section" id="arch-limitations">
+                <h2>Known Limitations</h2>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong>Mock Exam attempts are missing from domain analytics.</strong> <code>mock.js</code>'s call to <code>storage.recordAttempt()</code> omits the <code>questions</code>/<code>answers</code> fields that <code>quiz.js</code> includes. <code>analytics.js</code>'s domain radar chart re-grades attempts from those fields, so Mock Exam attempts silently contribute nothing to the per-domain breakdown even though they still count toward the summary cards and history table.</p>
+                </div>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong><code>data/set4.json</code> has no usable questions.</strong> Every entry in that file has an empty <code>options</code> and <code>answer</code> array. <code>question-engine.js</code> normalizes it down to zero valid questions and silently falls back to the two generic built-in questions, repeated to fill the requested count.</p>
+                </div>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong>Upload is Chromium-only,</strong> with no fallback (e.g. a plain file download) for Firefox or Safari users who want to import a custom set.</p>
+                </div>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong>No refresh token, so the app trusts a cached profile indefinitely rather than truly persisting a verified sign-in.</strong> Google's client-side token flow never issues a refresh token (those only exist in the server-side auth-code flow, which needs a backend this app doesn't have). Rather than re-verifying with Google in the background on every load &mdash; which risked surfacing Google's own account-chooser popup and defeated the point of a refresh-safe session &mdash; <code>auth.js</code> simply trusts the cached profile in <code>LocalStorage</code> until an explicit sign-out (manual, or <code>idle-logout.js</code>'s 10-minute timeout). The access token itself lives in memory only and is set solely by an explicit <code>signIn()</code>/<code>signOut()</code> action; nothing re-derives it on a page load. Practical effect: if someone's Google access is revoked externally (account deleted, app access revoked from their Google account settings) mid-session, TestMaster won't notice until they next explicitly sign in or out &mdash; acceptable since nothing in the app calls a Google API with that token (Drive sync is gone), so a stale cached identity has no real access to lose.</p>
+                </div>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong>Google Sign-In does not work in the packaged Electron desktop app, so the desktop build is currently unusable.</strong> Google blocks OAuth inside embedded/webview browsers by design (an anti-phishing measure), and Electron's <code>BrowserWindow</code> is exactly that. Since sign-in is now a hard gate in front of the entire app, the desktop <code>.exe</code> can no longer get past the welcome screen &mdash; this is a known, accepted tradeoff for now, not a bug.</p>
+                </div>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong>Ask AI Coach runs the Exam Tip Engine prompt on a small open-weight model.</strong> <code>config.js</code>'s <code>AI_COACH_SYSTEM_PROMPT</code> asks for a fixed seven-section answer &mdash; trigger words, the examiner's intent, the reasoning chain, why each distractor fails, the reusable pattern, a memory hook, and a 10-15 second decision rule &mdash; plus a classification against the Exam Pattern catalogue. A smaller model will sometimes drop a section, or file a question under a loose pattern. The prompt also tells the model <em>not</em> to trust the recorded answer and to flag it when it looks wrong, so a disagreement between the tip and the answer key is intended behaviour rather than a bug.</p>
+                </div>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong>The Groq API key is visible to whoever holds it, by nature of a backend-less app.</strong> It's stored in <code>LocalStorage</code> and sent directly from the browser to Groq, never through a server of ours &mdash; but that also means it's visible in that browser's dev tools/network tab like any client-side credential. Groq's free tier has no billing attached to a leaked key, which limits the downside compared to a paid API key.</p>
+                </div>
+                <div class="doc-callout limitation">
+                  <span class="doc-callout-icon" aria-hidden="true">&#9888;</span>
+                  <p><strong>No automated test suite.</strong> There's no unit, integration, or end-to-end test tooling configured in <code>package.json</code>; correctness currently relies on manual verification.</p>
+                </div>
+              </section>
+
+              <section class="doc-section" id="arch-extending">
+                <h2>Extending the App</h2>
+                <h3>Adding a new practice mode</h3>
+                <p>Create a new <code>js/&lt;mode&gt;.js</code> module following the existing pattern (an IIFE attaching to <code>window.TestMaster.&lt;mode&gt;</code>, an <code>init&lt;Mode&gt;Shell(appState)</code> entry point), add its markup as a new <code>[data-view]</code> section in <code>index.html</code>, register it in <code>app.js</code>'s bootstrap sequence, and add matching <code>[data-nav]</code> links in the header and sidebar.</p>
+                <h3>Adding a new question set</h3>
+                <p>Either drop a new <code>data/setN.json</code> file (array of raw questions matching the schema in <a href="#arch-data-pipeline">Question Data Pipeline</a>) and add it to the <code>BUILT_IN_SETS</code> list in <code>view-helpers.js</code>, or let a user add one at runtime through the Upload page.</p>
+              </section>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="ai-panel-backdrop hidden" id="aiPanelBackdrop"></div>
+    <aside class="ai-panel hidden" id="aiPanel" aria-label="AWS SAP-C02 Coach" role="dialog" aria-modal="true">
+      <div class="ai-panel-header">
+        <span class="ai-panel-title">AWS SAP-C02 Coach</span>
+        <div class="ai-panel-tools hidden" id="aiPanelTools">
+          <button class="icon-button ai-panel-tool" type="button" id="aiPanelDetach" title="Open this answer in a separate tab" aria-label="Open in a separate tab">
+            <span aria-hidden="true">&#x2197;</span>
+          </button>
+          <button class="icon-button ai-panel-tool" type="button" id="aiPanelPrint" title="Print, or choose Save as PDF in the print dialog" aria-label="Print or save as PDF">
+            <span aria-hidden="true">&#x1F5A8;</span>
+          </button>
+          <button class="icon-button ai-panel-tool" type="button" id="aiPanelDrive" title="Save a copy to your Google Drive as a Doc" aria-label="Save to Google Drive">
+            <span aria-hidden="true">&#x25B2;</span>
+          </button>
+        </div>
+        <button class="icon-button ai-panel-close" type="button" id="aiPanelClose" aria-label="Close AI Coach">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="ai-panel-body" id="aiPanelBody">
+        <div class="ai-panel-key-setup hidden" id="aiPanelKeySetup">
+          <p>Paste a free Groq API key to enable AI Coach answers in this browser. Get one at <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a> (no credit card needed) &mdash; it's saved only in this browser's storage, never sent anywhere but Groq's API.</p>
+          <input type="password" id="aiPanelKeyInput" placeholder="Groq API key" autocomplete="off">
+          <button class="primary-button" type="button" id="aiPanelKeySave">Save Key &amp; Ask</button>
+        </div>
+
+        <div class="ai-panel-loading hidden" id="aiPanelLoading">
+          <span class="ai-panel-spinner" aria-hidden="true"></span> Asking AWS SAP-C02 Coach&hellip;
+        </div>
+
+        <div class="ai-panel-error hidden" id="aiPanelError"></div>
+
+        <div class="ai-panel-export-status hidden" id="aiPanelExportStatus" role="status"></div>
+        <div class="ai-panel-answer hidden" id="aiPanelAnswer"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.5.1/mammoth.browser.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/storage.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-gate.js"></script>
+  <script src="js/idle-logout.js"></script>
+  <script src="js/file-sets.js"></script>
+  <script src="js/question-engine.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/view-helpers.js"></script>
+  <script src="js/ai-panel.js"></script>
+  <script src="js/ai-export.js"></script>
+  <script src="js/ai-coach.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/random.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/account-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
